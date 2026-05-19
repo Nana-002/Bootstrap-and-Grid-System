@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OyaLuxury – World Travel</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --sand: #f5efe6;
+      --clay: #c8a97e;
+      --terracotta: #b5624a;
+      --deep: #1a1510;
+      --ink: #2c2419;
+      --mist: #ede8e0;
+      --gold: #d4a853;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: transparent;
+      padding: 1.4rem 2rem;
+      transition: background 0.4s, box-shadow 0.4s;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar.scrolled {
+      background: rgba(26,21,16,0.96);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.25);
+    }
+    .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 300;
+      letter-spacing: 0.10em;
+      color: #fff !important;
+    }
+    .navbar-brand span { color: var(--gold); font-style: italic; }
+    .nav-link {
+      color: rgba(255,255,255,0.85) !important;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-left: 1.5rem;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-link:hover { color: var(--gold) !important; }
+    .nav-link:hover::after { width: 100%; }
+    .navbar-toggler { border-color: rgba(255,255,255,0.4); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.8)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=80') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.12); }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,8,5,0.45) 0%,
+        rgba(10,8,5,0.3) 50%,
+        rgba(10,8,5,0.65) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 0 1.5rem;
+      animation: heroFade 1.2s ease both;
+    }
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--clay); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.78);
+      max-width: 520px;
+      margin: 0 auto 2.4rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .btn-wander {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      padding: 0.9rem 2.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.25s, transform 0.2s;
+      border-radius: 0;
+    }
+    .btn-wander:hover {
+      background: var(--clay);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-wander-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 0.9rem 2.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.25s;
+      border-radius: 0;
+      margin-left: 1rem;
+    }
+    .btn-wander-outline:hover {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 0; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--deep);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--clay); }
+    .divider {
+      width: 48px; height: 2px;
+      background: var(--gold);
+      margin: 1.2rem 0 0;
+    }
+    .divider.mx-auto { margin-left: auto; margin-right: auto; }
+
+    /* ── DESTINATIONS ── */
+    #destinations { background: var(--mist); }
+    .dest-card {
+      background: #fff;
+      border: none;
+      border-radius: 0;
+      overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      height: 100%;
+    }
+    .dest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+    }
+    .dest-card .card-img-top {
+      height: 240px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .dest-card:hover .card-img-top { transform: scale(1.04); }
+    .dest-card .img-wrap { overflow: hidden; }
+    .dest-card .card-body { padding: 1.6rem; }
+    .dest-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .dest-card .card-title {
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--deep);
+      margin-bottom: 0.6rem;
+    }
+    .dest-card .card-text {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #6b5f52;
+      margin-bottom: 1.2rem;
+    }
+    .btn-learn {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      text-decoration: none;
+      border-bottom: 1px solid var(--terracotta);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-learn:hover { color: var(--clay); border-color: var(--clay); }
+
+    /* ── TOURS / ACCORDION ── */
+    #tours { background: var(--deep); }
+    #tours .section-label { color: var(--gold); }
+    #tours .section-title { color: var(--sand); }
+    .accordion { border-top: 1px solid rgba(255,255,255,0.1); }
+    .accordion-item {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .accordion-button {
+      background: transparent;
+      color: var(--sand);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      padding: 1.4rem 0;
+      box-shadow: none !important;
+      letter-spacing: 0.02em;
+    }
+    .accordion-button:not(.collapsed) {
+      background: transparent;
+      color: var(--gold);
+    }
+    .accordion-button::after {
+      filter: invert(1) brightness(0.7);
+    }
+    .accordion-body {
+      background: transparent;
+      color: rgba(245,239,230,0.7);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      padding: 0 0 1.6rem;
+    }
+    .tour-meta {
+      display: flex; gap: 1.8rem;
+      margin-top: 1rem; margin-bottom: 1rem;
+    }
+    .tour-meta-item {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+    .tour-meta-item i { margin-right: 0.4rem; }
+    .btn-view {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212,168,83,0.4);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+      display: inline-block;
+      margin-top: 0.3rem;
+    }
+    .btn-view:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--sand); }
+    .contact-wrap {
+      background: #fff;
+      padding: 3.5rem;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.07);
+    }
+    .form-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #7a6e62;
+      margin-bottom: 0.4rem;
+    }
+    .form-control, .form-select {
+      border: 1px solid #ddd6cb;
+      border-radius: 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      background: var(--sand);
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--clay);
+      box-shadow: 0 0 0 3px rgba(200,169,126,0.18);
+      background: #fff;
+    }
+    textarea.form-control { resize: none; min-height: 130px; }
+    .btn-submit {
+      background: var(--terracotta);
+      color: #fff; border: none;
+      padding: 0.9rem 3rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: 0;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.25s, transform 0.2s;
+      cursor: pointer;
+    }
+    .btn-submit:hover {
+      background: var(--clay);
+      transform: translateY(-2px);
+    }
+    .contact-info { padding-left: 3rem; }
+    .contact-info h3 {
+      font-size: 2rem; font-weight: 300;
+      color: var(--deep); margin-bottom: 1rem;
+    }
+    .contact-info p {
+      font-size: 0.9rem; line-height: 1.9;
+      color: #7a6e62;
+    }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .contact-detail i {
+      color: var(--terracotta); margin-top: 3px; font-size: 0.95rem;
+    }
+    .contact-detail span { font-size: 0.88rem; color: #6b5f52; line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      padding: 3.5rem 0 2rem;
+      color: rgba(245,239,230,0.5);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+    .footer-brand span { color: var(--gold); font-style: italic; }
+    .footer-tagline { font-size: 0.82rem; line-height: 1.8; max-width: 240px; }
+    .footer-heading {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 0.55rem; }
+    .footer-links a {
+      color: rgba(245,239,230,0.5);
+      text-decoration: none;
+      font-size: 0.87rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .social-icons { display: flex; gap: 0.9rem; margin-top: 1rem; }
+    .social-icons a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+    .social-icons a:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+    .footer-divider {
+      border-color: rgba(255,255,255,0.08);
+      margin: 2.5rem 0 1.5rem;
+    }
+    .footer-copy { font-size: 0.78rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .contact-wrap { padding: 2rem; }
+      .contact-info { padding-left: 0; margin-top: 2.5rem; }
+      .hero-content .d-flex { flex-direction: column; gap: 0.8rem; }
+      .btn-wander-outline { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#">OyaLuxury<span>Travel</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tours">Tours</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Curated World Travel founded since 2000</span>
+    <h1>Journey to the<br><em>Extraordinary</em></h1>
+    <p class="hero-sub">Let us craft an unforgettable journey for you or your group. Contact our team or check out our Custom Tour Builder to start planning your dream itinerary today</p>
+    
+    <div class="d-flex justify-content-center flex-wrap gap-2">
+      <a href="#destinations" class="btn btn-wander">Explore Destinations</a>
+      <a href="#tours" class="btn btn-wander-outline">View Tour Packages</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <i class="fa fa-chevron-down"></i>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-label">Where Will You Go</p>
+      <h2 class="section-title">Featured <em>Destinations</em></h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+
+      <!-- United States -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card dest-card">
+          <div class="img-wrap">
+            <img src="https://www.tours-usa.com/uploads/media/Media720x377_1517852002USA%20Tours%20-%20Brooklyn%20bridge%20blue%20%28Tours%20USA%29.jpg" class="card-img-top" alt="Santorini"/>
+          </div>
+          <div class="card-body">
+            <span class="dest-badge">USA · New York</span>
+            <h5 class="card-title">NewYork Holidays</h5>
+            <p class="card-text">The United States is a massive land of contrasts and staggering beauty. Whether you are looking to immerse yourself in the fast-paced cultural hubs of the East Coast, bask in the tropical sun of the Hawaiian islands, or explore the deep, sweeping canyons of the American West, there is an adventure waiting for every type of traveler.
+</p>
+            <a href="#contact" class="btn-learn">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kyoto -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card dest-card">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80" class="card-img-top" alt="Kyoto"/>
+          </div>
+          <div class="card-body">
+            <span class="dest-badge">Japan · Asia</span>
+            <h5 class="card-title">Kyoto</h5>
+            <p class="card-text">Ancient temples draped in cherry blossoms, stone-paved lanes of Gion, and centuries of living tradition — Kyoto is Japan's soul made visible.</p>
+            <a href="#contact" class="btn-learn">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dubai -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card dest-card">
+          <div class="img-wrap">
+            <img src="https://www.visitdubai.com/-/media/images/leisure/detail-pages/explore-dubai/1-0-explore-dubai-t02/1-0-explore-dubai-t02-fallback-v3.jpg?rev=5d7ef9593b784b6e8f0834f0469e10a8&cx=0.5&cy=0.5&cw=1920&ch=888" class="card-img-top" alt="Patagonia"/>
+          </div>
+          <div class="card-body">
+            <span class="dest-badge">Asia · Europe</span>
+            <h5 class="card-title">Dubai</h5>
+            <p class="card-text">Let our destination experts craft an ultra-personalized holiday itinerary tailored to your exact preferences. From securing the best hotel deals to fast-tracking your airport arrivals and booking exclusive excursions, we handle every detail of your journey
+.</p>
+            <a href="#contact" class="btn-learn">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section id="tours">
+  <div class="container">
+    <div class="row align-items-start">
+      <div class="col-lg-4 mb-5 mb-lg-0">
+        <p class="section-label">Our Offerings</p>
+        <h2 class="section-title">Tour <em>Packages</em></h2>
+        <div class="divider"></div>
+        <p class="mt-4" style="color: rgba(245,239,230,0.55); font-size:0.9rem; line-height:1.9;">
+          Each OyaLuxury tour is thoughtfully curated by destination specialists — blending iconic landmarks with hidden gems only locals know.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion" id="toursAccordion">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#tour1">
+                Aegean Odyssey — 12 Days
+              </button>
+            </h2>
+            <div id="tour1" class="accordion-collapse collapse show" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                From Athens' ancient agora to the volcanic cliffs of Santorini and the labyrinthine streets of Mykonos — this journey traces the myths and beauty of the Greek islands.
+                <div class="tour-meta">
+                  <span class="tour-meta-item"><i class="fa fa-calendar"></i>12 Days</span>
+                  <span class="tour-meta-item"><i class="fa fa-users"></i>Max 10 guests</span>
+                  <span class="tour-meta-item"><i class="fa fa-star"></i>Luxury class</span>
+                </div>
+                <a href="#contact" class="btn-view">View Details →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour2">
+                Japan: Temples & Tea — 10 Days
+              </button>
+            </h2>
+            <div id="tour2" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                Traverse Japan's cultural heartland — from the neon dreamscape of Tokyo to the meditative temples of Kyoto and the deer-park serenity of Nara. A deeply immersive journey.
+                <div class="tour-meta">
+                  <span class="tour-meta-item"><i class="fa fa-calendar"></i>10 Days</span>
+                  <span class="tour-meta-item"><i class="fa fa-users"></i>Max 8 guests</span>
+                  <span class="tour-meta-item"><i class="fa fa-star"></i>Premium class</span>
+                </div>
+                <a href="#contact" class="btn-view">View Details →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour3">
+                Patagonia Wilderness — 14 Days
+              </button>
+            </h2>
+            <div id="tour3" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                Trek through Torres del Paine, sail beside the Perito Moreno glacier, and camp beneath the Southern Patagonian sky. An expedition for those who live for the untamed.
+                <div class="tour-meta">
+                  <span class="tour-meta-item"><i class="fa fa-calendar"></i>14 Days</span>
+                  <span class="tour-meta-item"><i class="fa fa-users"></i>Max 6 guests</span>
+                  <span class="tour-meta-item"><i class="fa fa-star"></i>Adventure class</span>
+                </div>
+                <a href="#contact" class="btn-view">View Details →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour4">
+                Morocco Unveiled — 9 Days
+              </button>
+            </h2>
+            <div id="tour4" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                Lose yourself in the medinas of Fez and Marrakech, ride at dawn into the Sahara, and dine under a canopy of stars at a luxury desert camp. Morocco in its full, intoxicating depth.
+                <div class="tour-meta">
+                  <span class="tour-meta-item"><i class="fa fa-calendar"></i>10 Days</span>
+                  <span class="tour-meta-item"><i class="fa fa-users"></i>Max 15 guests</span>
+                  <span class="tour-meta-item"><i class="fa fa-star"></i>Luxury class</span>
+                </div>
+                <a href="#contact" class="btn-view">View Details →</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="section-label">Plan Your Journey</p>
+      <h2 class="section-title">Get in <em>Touch</em></h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="contact-wrap">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" placeholder="Your name"/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="you@email.com"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Destination of Interest</label>
+              <select class="form-select">
+                <option value="" selected>Select a destination…</option>
+                <option>USA, Canada</option>
+                <option>Kyoto, Japan</option>
+                <option>Maldives</option>
+                <option>Dubai, Saudi-Arabia</option>
+                <option>Ghana</option>
+                <option>Morocco</option>
+                <option>Other / Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Your Message</label>
+              <textarea class="form-control" placeholder="Tell us about your dream trip…"></textarea>
+            </div>
+            <div class="col-12 mt-2">
+              <button class="btn-submit">Send Enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="contact-info">
+          <h3>Let's craft your<br><em>perfect journey</em></h3>
+          <p>Our travel specialists are available to help you design an experience tailored precisely to your desires.</p>
+          <div class="mt-4">
+            <div class="contact-detail">
+              <i class="fa fa-map-marker-alt"></i>
+              <span>Situated at 120, Oya & MaOloyin Estate in Ikeja, Lagos State<br>Nigeria</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fa fa-phone"></i>
+              <span>(+234) 8109 719 036</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fa fa-envelope"></i>
+              <span>hello@oyaluxurytravel.com</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fa fa-clock"></i>
+              <span>Mon – Fri: 9am – 7pm WAT<br>Sat: 10am – 4pm WAT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <span class="footer-brand">OyaLuxury<span>Travel</span></span>
+        <p class="footer-tagline">Crafting extraordinary journeys for those who seek beauty, meaning, and adventure beyond the ordinary.</p>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 offset-lg-1">
+        <p class="footer-heading">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#tours">Tours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <p class="footer-heading">Destinations</p>
+        <ul class="footer-links">
+          <li><a href="#contact">NewYork City</a></li>
+          <li><a href="#contact">Kyoto</a></li>
+          <li><a href="#contact">Dubai</a></li>
+          <li><a href="#contact">Maldives</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <p class="footer-heading">Legal</p>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <p class="footer-copy text-center">© 2026 OyaLuxury Travel Co. All rights reserved. Crafted with care for the curious traveler.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Navbar scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+</body>
+</html>

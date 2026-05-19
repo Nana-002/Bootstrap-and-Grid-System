@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naija Fusion</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="rest.css">
+</head>
+<body>
+    <!-- Header / Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#"><span class="text-warning">NAIJA</span> FUSION</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">Our Story</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header id="home" class="hero-section d-flex align-items-center text-center text-white">
+    <div class="container">
+        <h1 class="display-2 fw-bold">Spices of Lagos, <br> Flavors of the World</h1>
+        <p>Craving the taste of home? From steaming bowls of Ofada to perfectly made Amala and <br>
+            rich, savory Jollof, <bold>NAIJA FUSION</bold> brings the warmth and spice of Nigeria straight to your table.</p>
+        <a href="#menu" class="btn btn-warning btn-lg px-4 mt-3">Explore the Menu</a>
+    </div>
+</header>
+
+<!-- Menu Section -->
+<section id="menu" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Signature Fusion Menu</h2>
+        <div class="row g-4">
+            <!-- Item 1: Nigerian Classic -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="media/sign.jfif" class="card-img-top" alt="Smoky Jollof Rice">
+                    <div class="card-body">
+                        <div class="badge bg-danger mb-2">Local Favorite</div>
+                        <h5 class="card-title">Signature Jollof Rice</h5>
+                        <p class="card-text">Our signature party-style Jollof is cooked over an open fire for that distinct smoky flavor. Served with tender, seasoned fried plantain and your choice of succulent beef, grilled chicken, or traditional fried fish.</p>
+                        <p class="fw-bold text-dark">₦15,000</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 2: Intercontinental -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="media/crips.jfif" class="card-img-top" alt="crisp">
+                    <div class="card-body">
+                        <div class="badge bg-primary mb-2">Intercontinental</div>
+                        <h5 class="card-title">Smoked Salmon Hash</h5>
+                        <p class="card-text">Smoked Salmon Hash
+Smoked salmon belly, preserved meyer lemon crème fraiche, wild marinated salmon/trout roe, house made hash brown, dill, chives.</p>
+                        <p class="fw-bold text-dark">₦18,500</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 3: Fusion/Combo -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="media/amala.jfif" alt="Abula">
+                    <div class="card-body">
+                        <div class="badge bg-warning text-dark mb-2">Fusion</div>
+                        <h5 class="card-title">Ultimate Swallow Experience</h5>
+                        <p class="card-text">Choose between piping hot Amala, Pounded Yam, or Eba, paired perfectly with thick, nutritious Ewedu and Gbegiri, or traditional Ogbono soup. Comes loaded with assorted meats and fresh fish.</p>
+                        <p class="fw-bold text-dark">₦12,000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- About Us Section (Two-Column Grid Layout) -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600" class="img-fluid rounded shadow-lg" alt="Chef Cooking">
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0 ps-lg-5">
+                    <h2 class="fw-bold mb-3">Our Kitchen, Your Home</h2>
+                    <p class="text-muted">Naija Fusion was born from a desire to celebrate the incredible depth of West African spices while embracing world-class continental cooking techniques. We don't just serve meals; we bridge cultures right on your plate.</p>
+                    <p class="text-muted">Our expert culinary team masterfully coordinates the deep warmth of locally-sourced scotch bonnets with the elegance of fine European dining. Whether you're deeply nostalgic for home-cooked comfort or looking to explore something new, we have your table ready.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (Form Layout) -->
+    <section id="contact" class="py-5 bg-dark text-white">
+        <div class="container">
+            <h2 class="text-center mb-2 fw-bold text-warning">Book a Table / Contact Us</h2>
+            <p class="text-center text-light-muted mb-5">Reserve your dining experience with us today</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <form>
+                        <div class="mb-3">
+                            <label for="userName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="userName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="userEmail" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userMessage" class="form-label">Special Requests / Message</label>
+                            <textarea class="form-control" id="userMessage" rows="4" placeholder="Let us know your table requirements, food allergies, or party size..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 fw-bold text-dark mt-2">Send Reservation Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-black text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-2">&copy; 2026 Naija Fusion Restaurant. All rights reserved.</p>
+            <div class="fs-4 mt-2">
+                <a href="#" class="text-white me-3 hover-warning"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-white me-3 hover-warning"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-white hover-warning"><i class="bi bi-twitter-x"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle with Popper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

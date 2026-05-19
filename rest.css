@@ -1,0 +1,65 @@
+.hero-section {
+    height: 85vh;
+    /* Using a high-quality food spread image */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), 
+                url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.card {
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+    font-weight: bold;
+}
+
+/* Smooth Scroll Behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Text Subtitle Color for Dark Section */
+.text-light-muted {
+    color: #cfd4da;
+}
+
+/* Hero Section Base Rules */
+.hero-section {
+    height: 85vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.55)), 
+                url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1600');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Maintain Consistent Card Images Regardless of Screen Dimensions */
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Grid Card Interactions */
+.card {
+    transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Footer Icon Hover Accent */
+.hover-warning:hover {
+    color: #ffc107 !important;
+    transition: color 0.2s ease;
+}
